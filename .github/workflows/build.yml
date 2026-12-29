@@ -1,0 +1,27 @@
+# ============ ORDEM PARA O GITHUB MONTAR O .EXE - VERSÃO 1 ============
+name: Montar instalador
+
+# roda quando você envia arquivos, ou pelo botão "Run workflow"
+on: [push, workflow_dispatch]
+
+jobs:
+  windows:
+    # o GitHub usa um computador Windows dele
+    runs-on: windows-latest
+    steps:
+      # pega os seus arquivos
+      - uses: actions/checkout@v5
+      # prepara a ferramenta de montagem
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install
+      # monta o instalador
+      - run: npm run build
+      # guarda o .exe para você baixar
+      - uses: actions/upload-artifact@v6
+        with:
+          name: instalador
+          path: dist/*.exe
+          if-no-files-found: error
