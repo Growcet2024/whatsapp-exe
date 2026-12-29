@@ -1,0 +1,21 @@
+{
+  "//": "Dados do programa. Edite: version (número do instalador) e productName (nome que aparece no Windows).",
+  "name": "meu-zap",
+  "version": "1.0.0",
+  "description": "Meu Zap",
+  "author": "Meu Zap",
+  "main": "main.js",
+  "scripts": { "build": "electron-builder --win --x64 --publish never" },
+  "devDependencies": { "electron": "45.7.0", "electron-builder": "26.0.12" },
+  "build": {
+    "appId": "com.meuapp.meuzap",
+    "productName": "Meu Zap",
+    "files": ["main.js"],
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "MeuZap-Instalador-${version}.exe"
+    }
+  }
+}
